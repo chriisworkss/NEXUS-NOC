@@ -1,0 +1,7 @@
+# Security architecture
+
+The static demonstration contains synthetic records and stores them in the browser origin. Role controls are a workflow illustration. Production identity, permissions and credential handling are separate server-side responsibilities.
+
+Require authenticated user sessions with MFA for privileged roles. Check organization membership and permission on every request, enforce tenant isolation with row-level security, and apply deny-by-default policies to storage and Realtime. Set least-privilege collection accounts with read-only device permissions. Store credentials in a managed vault backed by lifecycle and access auditing. Rotate secrets and collector identities independently. Keep connectivity private, segment collectors by site, and restrict target networks, protocols and management scopes to explicitly authorized infrastructure.
+
+Authenticate outbound collector traffic and supervise agent enrollment, heartbeat failure, revocation and key expiry. Validate request schemas and target references, cap sizes and rates, and protect backing services from duplicate or stalled ingestion. Record actor, organization, action, old/new state and request metadata in an append-only audit trail. Review privilege escalation, dependency releases and collector network changes. Encrypt backups with controlled restore access and test recovery. Retain telemetry and identifiers only for a defined operational period. Document triage, credential revocation, evidence preservation, communication and post-incident review in a production response plan.
